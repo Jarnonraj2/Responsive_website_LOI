@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Responsive Opdracht - LOI</title>
+    <!-- Google Fonts: menu (Montserrat), letter in circle (Playfair Display), rest (Roboto) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <nav class="topmenu" aria-label="Hoofdmenu">
+        <ul>
+          <li><a href="#artikel">Artikel</a></li>
+          <li><a href="#fotos">Foto's</a></li>
+          <li><a href="#letterblokjes">Letterblokjes</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section id="artikel" class="artikel-section">
+        <h2 class="artikel-titel">Korte beschrijving van de natuur</h2>
+        <article class="artikel">
+          <p>De natuur toont kleuren en vormen die rust brengen. Wandelingen langs paden, stromend water en frisse lucht maken de dag lichter.</p>
+          <p>Vogels zingen hoog in de bomen en bloemen bloeien in elk seizoen op hun eigen ritme. Kleine details geven grote voldoening.</p>
+          <p>Respect voor landschap en mens zorgt dat we generaties lang van deze plekken kunnen blijven genieten.</p>
+        </article>
+      </section>
+
+      <section id="fotos" class="fotos-section">
+        <figure>
+          <img src="images/natuur1.jpeg" alt="Natuur 1">
+        </figure>
+        <figure>
+          <img src="images/natuur2.jpeg" alt="Natuur 2">
+        </figure>
+        <figure>
+          <img src="images/natuur3.jpeg" alt="Natuur 3">
+        </figure>
+        <figure>
+          <img src="images/natuur4.jpeg" alt="Natuur 4">
+        </figure>
+      </section>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <hr class="gradient-line" aria-hidden="true">
+
+      <section id="letterblokjes" class="letterblok-section">
+        <h3 class="letterblok-titel">Letterblokjes</h3>
+        <div class="blokjes">
+          <!-- We maken 6 blokjes: eerste rij L L, tweede O O, derde I I -->
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">L</div></div>
+          </article>
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">O</div></div>
+          </article>
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">I</div></div>
+          </article>
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">L</div></div>
+          </article>
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">O</div></div>
+          </article>
+          <article class="blok">
+            <div class="blok-square"><div class="blok-circle">I</div></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="credits">Afbeeldingen: Unsplash • Opmaak: OPDRACHT</p>
+    </footer>
+  </body>
+</html>

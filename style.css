@@ -1,0 +1,410 @@
+:root{
+  --menu-bg:#2a9d8f;
+  --menu-color:#ffffff;
+  --accent:#e63946;
+  --muted:#6c757d;
+  --square:#ffd166;
+  --circle:#118ab2;
+  --border:#333;
+  --page-max-inline-size:1200px;
+}
+
+/* Basic reset and logical sizing */
+*{box-sizing:border-box}
+html{font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif; color:#111}
+body{margin:0;line-height:1.45;background:#f8f9fa}
+
+.page{padding-block:1rem;padding-inline:1rem;margin-inline:auto}
+
+/* Center content and constrain at very large viewports */
+@media (min-width:1440px){
+  .page{max-inline-size:var(--page-max-inline-size);}
+}
+
+/* Top menu */
+.topmenu{background:var(--menu-bg);color:var(--menu-color)}
+.topmenu ul{display:flex;list-style:none;margin:0;padding:0;inline-size:100%;align-items:center}
+.topmenu li{flex:1;display:flex;justify-content:center;align-items:center;padding-block:0.9rem;border-left:1px solid rgba(255,255,255,0.2)}
+.topmenu li:first-child{border-left:0}
+.topmenu a{color:var(--menu-color);text-decoration:none;font-family:'Montserrat', sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.06em}
+.topmenu a:hover, .topmenu a:focus{background:rgba(255,255,255,0.08);padding-block:0.9rem;display:inline-block}
+
+/* Article */
+.artikel-section{padding-block:1rem;padding-inline:0.5rem}
+.artikel-titel{font-size:1.6rem;margin:0 0 0.6rem 0;text-align:center;text-shadow:2px 2px 4px rgba(0,0,0,0.15)}
+.artikel{font-size:1rem;line-height:1.6}
+.artikel p{margin:0 0 1rem 0;position:relative;padding-inline-start:1.6rem}
+
+/* decorative symbol before paragraph using unicode escape for broad compatibility */
+.artikel p::before{content:"\2726"; /* Unicode glyph */ position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+
+/* Multi-column layout from 768px */
+@media (min-width:768px){
+  .artikel{column-count:3;column-gap:1rem;column-rule:1px solid var(--accent);}
+  .artikel-titel{column-span:all;}
+}
+
+/* Fotos section - figures stacked on mobile */
+.fotos-section{padding:0.5rem 0;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:stretch}
+.fotos-section figure{margin:0;flex:1 1 calc(50% - 0.5rem);}
+.fotos-section img{inline-size:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+/* keep second and third photos slightly transparent */
+.fotos-section figure:nth-child(2) img,
+.fotos-section figure:nth-child(3) img{opacity:0.7}
+
+/* From 1024px: show 4 in one row */
+@media (min-width:1024px){
+  .fotos-section figure{flex:1 1 calc(25% - 0.75rem)}
+  .fotos-section img{aspect-ratio:16/9}
+}
+
+.spacer{block-size:1rem}
+
+/* Gradient horizontal line */
+.gradient-line{border:0;height:8px;margin:0;background:linear-gradient(90deg,black,white,black)}
+
+/* Letterblokjes */
+.letterblok-section{padding:1rem 0}
+.letterblok-titel{text-align:left;margin:0 0 0.8rem 0;text-shadow:2px 2px 4px rgba(0,0,0,0.15);font-family:'Roboto', sans-serif}
+.blokjes{display:grid;justify-content:center;gap:15px}
+
+/* Each blok is a square cell that fills its flex-basis. No extra text - only the visual block. */
+.blok{flex:1 1 calc(50% - 1rem);min-inline-size:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+
+/* The visible square with rounded corners fills most of the blok cell */
+.blok-square{inline-size:92%;block-size:92%;background:var(--circle);border:6px solid var(--border);border-radius:1rem;display:flex;align-items:center;justify-content:center}
+
+/* Inner circle */
+.blok-circle{inline-size:70%;block-size:70%;border-radius:50%;background:#d9d9d9;display:flex;align-items:center;justify-content:center;color:var(--circle);font-family:'Playfair Display', serif;font-size:2.2rem}
+
+:root {
+  --menu-bg: #2a9d8f;
+  --menu-color: #ffffff;
+  --accent: #e63946;
+  --muted: #6c757d;
+  --square: #ffd166;
+  --circle: #118ab2;
+  --border: #333;
+  --page-max-inline-size: 1200px;
+}
+
+/* Basic reset and logical sizing */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #111;
+}
+
+body {
+  margin: 0;
+  line-height: 1.45;
+  background: #f8f9fa;
+}
+
+.page {
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  margin-inline: auto;
+}
+
+/* Center content and constrain at very large viewports */
+@media (min-width: 1440px) {
+  .page {
+    max-inline-size: var(--page-max-inline-size);
+  }
+}
+
+/* Top menu */
+.topmenu {
+  background: var(--menu-bg);
+  color: var(--menu-color);
+}
+
+.topmenu ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  align-items: center;
+}
+
+.topmenu li {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 0.9rem;
+  border-left: 1px solid rgba(255,255,255,0.2);
+}
+
+.topmenu li:first-child {
+  border-left: 0;
+}
+
+.topmenu a {
+  color: var(--menu-color);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.topmenu a:hover,
+.topmenu a:focus {
+  background: rgba(255,255,255,0.08);
+  padding-block: 0.9rem;
+  display: inline-block;
+}
+
+/* Article */
+.artikel-section {
+  padding-block: 1rem;
+  padding-inline: 0.5rem;
+}
+
+.artikel-titel {
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem 0;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+}
+
+.artikel {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.artikel p {
+  margin: 0 0 1rem 0;
+  position: relative;
+  padding-inline-start: 1.6rem;
+}
+
+/* decorative symbol before paragraph using unicode escape for broad compatibility */
+.artikel p::before {
+  content: "\2726"; /* Unicode glyph */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Multi-column layout from 768px */
+@media (min-width: 768px) {
+  .artikel {
+    column-count: 3;
+    column-gap: 1rem;
+    column-rule: 1px solid var(--accent);
+  }
+
+  .artikel-titel {
+    column-span: all;
+  }
+}
+
+/* Fotos section - figures stacked on mobile */
+.fotos-section {
+  padding: 0.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.fotos-section figure {
+  margin: 0;
+  flex: 1 1 calc(50% - 0.5rem);
+}
+
+.fotos-section img {
+  inline-size: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+
+/* keep second and third photos slightly transparent */
+.fotos-section figure:nth-child(2) img,
+.fotos-section figure:nth-child(3) img {
+  opacity: 0.7;
+}
+
+/* From 1024px: show 4 in one row */
+@media (min-width: 1024px) {
+  .fotos-section figure {
+    flex: 1 1 calc(25% - 0.75rem);
+  }
+
+  .fotos-section img {
+    aspect-ratio: 16/9;
+  }
+}
+
+.spacer {
+  block-size: 1rem;
+}
+
+/* Gradient horizontal line */
+.gradient-line {
+  border: 0;
+  height: 8px;
+  margin: 0;
+  background: linear-gradient(90deg, black, white, black);
+}
+
+/* Letterblokjes */
+.letterblok-section {
+  padding: 1rem 0;
+}
+
+.letterblok-titel {
+  text-align: left;
+  margin: 0 0 0.8rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+  font-family: 'Roboto', sans-serif;
+}
+
+.blokjes {
+  display: grid;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Each blok is a square cell that fills its flex-basis. No extra text - only the visual block. */
+.blok {
+  flex: 1 1 calc(50% - 1rem);
+  min-inline-size: 0;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* The visible square with rounded corners fills most of the blok cell */
+.blok-square {
+  inline-size: 92%;
+  block-size: 92%;
+  background: var(--circle);
+  border: 6px solid var(--border);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inner circle */
+.blok-circle {
+  inline-size: 70%;
+  block-size: 70%;
+  border-radius: 50%;
+  background: #d9d9d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--circle);
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+}
+
+/* From 1024px: three per row (two rows) */
+@media (min-width: 320px) {
+  .blokjes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Specifieke volgorde */
+  .blok:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .blok:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .blok:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .blok:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .blok:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .blok:nth-child(6) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 768px) {
+  .blokjes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Normale volgorde, 1–2–3 / 4–5–6 */
+  .blok:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .blok:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .blok:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .blok:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .blok:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .blok:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+/* Slight visual polish for focus/contrast */
+.blok-square {
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06) inset;
+}
+
+/* Accessibility and small tweaks */
+img {
+  vertical-align: middle;
+}
+
+a:focus {
+  outline: 3px solid rgba(0,0,0,0.12);
+}
+
+/* Use logical/inset properties for a decorative positioned element example (keeps with requirement) */
+.topmenu {
+  inset-inline: 0;
+}
